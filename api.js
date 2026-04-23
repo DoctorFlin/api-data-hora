@@ -4,7 +4,7 @@ const cors = require('cors');
 const app = express();
 app.use(cors());
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // ROTA PRINCIPAL
 app.get('/', (req, res) => {
@@ -17,10 +17,11 @@ app.get('/data-hora', (req, res) => {
 
   res.json({
     data: agora.toLocaleDateString(),
-    hora: agora.toLocaleTimeString()
+    hora: agora.toLocaleTimeString(),
+    timestamp: agora.toISOString()
   });
 });
 
 app.listen(PORT, () => {
-  console.log(`Servidor rodando em http://localhost:${PORT}`);
+  console.log(`Servidor rodando na porta ${PORT}`);
 });

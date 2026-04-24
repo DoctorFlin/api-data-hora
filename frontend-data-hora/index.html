@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Data e Hora</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e2f;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #2c2c3e;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Consultar Data e Hora</h1>
+  <button onclick="buscarData()">Buscar</button>
+  <p id="resultado"></p>
+</div>
+
+<script>
+  async function buscarData() {
+    const resposta = await fetch("https://api-data-hora-2g8b.onrender.com");
+    const dados = await resposta.json();
+
+    document.getElementById("resultado").innerHTML =
+      `Data: ${dados.data} <br> Hora: ${dados.hora}`;
+  }
+</script>
+
+</body>
+</html>
